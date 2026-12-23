@@ -58,6 +58,12 @@ framework code is the same as the `Kotchasan/` folder of adminframework.
   `<script>console.log(file : line)</script>` after the page, a JSON body too.
 - With `DB_CACHE` on and no `cache_expire`, cached query results live 3600 seconds;
   `cache_expire` 0 (the default of `Config`) used to mean they never expired.
+  When a subclass of `Config` defaults `cache_expire` above 0, a site that sets
+  it to 0 turns the query cache off, as a settings page offering "0 = disabled"
+  says.
+- `Database::commit()` and `rollback()` empty the query cache again. The writes
+  emptied it before the commit, so rows read and cached in between (inside the
+  transaction, or by another request) outlived the commit or the rollback.
 - `Curl` accepts only `http://` and `https://` by default, for the request and
   for redirects (`setOptions()` can allow others). It also read `file://` URLs.
 - `SecurityMiddleware` starts the session with the cookie flags of
