@@ -166,3 +166,9 @@ These change behaviour that code may rely on; each item says what to write inste
 - `Form` gives a `textarea` field of a schema form the `icon-comments` icon.
   It used `icon-comment`, which the Now.js icon font does not have, so the field
   showed no icon.
+- `Image` checks width x height before GD opens a picture, and opens at most
+  `Image::MAX_PIXELS` (40 megapixels). A file of 6 KB can hold 48 megapixels,
+  and the system's GD takes that memory outside `memory_limit`.
+  `loadImageResource()`, `resize()` and `crop()` throw a `RuntimeException`,
+  `loadImageFromBase64()` returns `false`. `Image::canOpen()` is the check for
+  code that calls `imagecreatefrom...()` itself.
