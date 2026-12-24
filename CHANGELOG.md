@@ -167,7 +167,7 @@ These change behaviour that code may rely on; each item says what to write inste
   It used `icon-comment`, which the Now.js icon font does not have, so the field
   showed no icon.
 - `Image` checks width x height before GD opens a picture, and opens at most
-  `Image::MAX_PIXELS` (40 megapixels). A file of 6 KB can hold 48 megapixels,
+  `Image::MAX_PIXELS` (52 megapixels). A file of 8 KB can hold 64 megapixels,
   and the system's GD takes that memory outside `memory_limit`.
   `loadImageResource()`, `resize()` and `crop()` throw a `RuntimeException`,
   `loadImageFromBase64()` returns `false`. `Image::canOpen()` is the check for
