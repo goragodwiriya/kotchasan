@@ -32,6 +32,14 @@ framework code is the same as the `Kotchasan/` folder of adminframework.
   `nameshop@example.com`, which is another mailbox.
 - A URL that names a class or method that does not exist is answered with 404.
   The router still throws, so the error is logged as before.
+- `Kotchasan\Router` picks the class and method from the path only. `?module=`,
+  `?method=` and `?action=` used to win over the path, so
+  `/api/index/auth?module=other&method=page` called `Other\Page\Controller` and
+  passed any check made on the path. They are now plain data for the controller.
+  The values of the path are in the request attribute `route`. Percent-encoded
+  API paths and module names with a capital letter inside are not found, and
+  `api.php` no longer reaches classes by `module/controller/name` paths, which
+  skipped `api_ips`.
 - An uncaught exception is answered with 500 instead of 200 and an empty page,
   unless an error status was already set.
 - The error handler of `load.php` skips errors silenced with `@` (below
