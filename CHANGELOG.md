@@ -78,6 +78,8 @@ framework code is the same as the `Kotchasan/` folder of adminframework.
   `Request::startSecureSession()`.
 - `Barcode` leaves out the label when no font file exists, instead of four
   warnings; a Kotchasan without Now.js beside it has no fallback font.
+- The fallback font of `Image::fontFile()` is Sarabun (SIL Open Font License) in
+  `Now/css/fonts/sarabun/`, not Leelawadee, which may not be redistributed.
 - `Validator::date()`, `time()`, `phone()`, `username()`, `password()` and the
   `date` rule of `ApiController::validate()` take `null` without a PHP 8.1
   deprecation.
